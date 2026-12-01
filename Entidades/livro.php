@@ -6,12 +6,25 @@ class livro
 
         private string $titulo,
         private int $ano,
-        private bool $diponivel = true,
+        private bool $disponivel = true,
+        private string $sinopse,
 
     ) {}
-    public function apresentarLivro(string $titulo, int $ano, bool $disponivel): string
+    public function apresentarLivro(): string
     {
-        $disponibilidade = $disponivel ? "Disponivel" : "Não disponivel";
-        return $titulo . ' (' . $ano . ') - ' . $disponibilidade;
+        $disponibilidade = $this->disponivel ? "Disponivel" : "Não disponivel";
+        $classe = $this->disponivel ? "disponivel" : "indisponivel";
+
+        $html = '    <div class="livro">
+        <h2>' . $this->titulo . ' (' . $this->ano . ')</h2>
+        <p>' . $this->sinopse . '</p>
+        <hr>
+        <div class="exibirDisp">
+        <h3 class="' . $classe . '">' . $disponibilidade . '</h3>
+        </div>
+    </div>';
+
+
+        return $html;
     }
 }
